@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Princesa</title>
+    <style>
+        /* Estilos base del documento */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe0e6; /* Fondo rosa pálido exacto */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Para que nada se desborde */
+        }
+
+        /* Contenedor de la tarjeta (el efecto de cristal) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45); /* Blanco translúcido */
+            backdrop-filter: blur(20px); /* Desenfoque de cristal */
+            -webkit-backdrop-filter: blur(20px); /* Compatibilidad */
+            padding: 50px 40px;
+            border-radius: 40px; /* Esquinas muy redondeadas */
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2); /* Sombra rosa suave */
+            border: 1px solid rgba(255, 255, 255, 0.5); /* Borde sutil de cristal */
+            text-align: center;
+            max-width: 480px; /* Ancho de la tarjeta */
+            width: 90%; /* Ajuste para móviles */
+            position: relative; /* Para posicionar elementos internos */
+            animation: fadeIn 1.5s ease-out; /* Animación de entrada */
+        }
+
+        /* Decoraciones flotantes (Estetoscopio y Tulipán) */
+        .decor {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.8;
+        }
+        .top-left { top: 20px; left: 20px; }
+        .bottom-right { bottom: 20px; right: 20px; }
+
+        /* Elemento de Cabecera (Corazón Brillante) */
+        .header-heart {
+            font-size: 50px;
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: pulse 2s infinite; /* Latido */
+        }
+
+        /* Título Principal */
+        h1.main-title {
+            color: #d81b60; /* Color vino/magenta oscuro */
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            margin-top: 0;
+            line-height: 1.2;
+        }
+
+        /* Subtítulo */
+        p.subtitle {
+            color: #4a0404; /* Color texto oscuro */
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        /* Contenedor del Botón / Sección Oculta */
+        .reveal-container {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        /* Botón Interactiva */
+        .magic-button {
+            background: #ff6090; /* Rosa brillante del botón */
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 96, 144, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .magic-button:hover {
+            transform: scale(1.05); /* Ligeramente más grande al pasar el mouse */
+            box-shadow: 0 15px 25px rgba(255, 96, 144, 0.4);
+            background: #ff78a3;
+        }
+
+        .magic-button:active {
+            transform: scale(0.98); /* Ligeramente más pequeño al pulsar */
+        }
+
+        /* Sección Oculta (Mensaje de Amor) */
+        #secret-content {
+            display: none; /* Inicialmente oculta */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+            margin-top: 0;
+            border-top: 1px dashed rgba(216, 27, 96, 0.3);
+            padding-top: 25px;
+        }
+
+        #secret-content p {
+            color: #5d0707;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Mensaje Grande: TE AMO */
+        h2.love-declaration {
+            color: #ff3366; /* Rosa vibrante */
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px; /* Espacio entre texto e iconos */
+        }
+
+        /* Texto de Pie con Brillos */
+        p.sparkle-footer {
+            color: #d1838e; /* Rosa muy suave */
+            font-size: 1rem;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        /* Corazones Flotantes del Fondo */
+        .background-heart {
+            position: absolute;
+            color: #ffb3c1; /* Rosa claro para el fondo */
+            opacity: 0.6;
+            animation: floatBackground 10s infinite linear;
+            z-index: -1; /* Detrás de la tarjeta */
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 0px #ff6090); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 15px #ff6090); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 0px #ff6090); }
+        }
+
+        @keyframes floatBackground {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+
+        @keyframes revealFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-heart" style="left: 10%; font-size: 15px; animation-duration: 8s;">❤️</div>
+    <div class="background-heart" style="left: 25%; font-size: 20px; animation-duration: 12s; animation-delay: 1s;">❤️</div>
+    <div class="background-heart" style="left: 40%; font-size: 10px; animation-duration: 15s; animation-delay: 3s;">❤️</div>
+    <div class="background-heart" style="left: 70%; font-size: 25px; animation-duration: 9s;">❤️</div>
+    <div class="background-heart" style="left: 85%; font-size: 18px; animation-duration: 11s; animation-delay: 2s;">❤️</div>
+
+    <div class="glass-card">
+        <div class="decor top-left">🩺</div>
+        <div class="decor bottom-right">🌷</div>
+        
+        <div class="header-heart">💖</div>
+        <h1 class="main-title">¡Feliz Día de la Enfermera, mi Princesa!</h1>
+        <p class="subtitle">Hoy celebramos la magia que hay en tus manos y la nobleza infinita que tienes al cuidar de los demás.</p>
+        
+        <div class="reveal-container">
+            <button class="magic-button" onclick="revealMyLove()" id="theButton">Toca para ver cuánto te amo</button>
+
+            <div id="secret-content">
+                <p><strong>Eres mi mayor orgullo.</strong></p>
+                <p>Gracias por ser esa luz que ilumina incluso los turnos más difíciles. Admiro tu fuerza, tu valentía y esa ternura única que me enamora cada día.</p>
+                
+                <h2 class="love-declaration">
+                    ¡TE AMO! <span>🩺✨</span>
+                </h2>
+                
+                <p class="sparkle-footer">✨ Siempre estaré aquí para ser tu refugio y tu apoyo más grande. ✨</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revealMyLove() {
+            const content = document.getElementById('secret-content');
+            const button = document.getElementById('theButton');
+            
+            // Ocultar el botón
+            button.style.display = 'none';
+            
+            // Mostrar la sección secreta e iniciar su animación
+            content.style.display = 'block';
+            
+            // Un pequeño retraso para que la transición CSS funcione correctamente
+            setTimeout(() => {
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+            }, 50);
+        }
+    </script>
+</body>
+</html>
